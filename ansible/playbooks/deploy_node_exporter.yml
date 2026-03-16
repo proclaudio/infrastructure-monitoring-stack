@@ -1,0 +1,6 @@
+---
+- name: Deploy node_exporter to all monitored servers
+  hosts: monitored_servers
+  become: yes
+  roles:
+    - role: "{{ playbook_dir }}/../roles/node_exporter"

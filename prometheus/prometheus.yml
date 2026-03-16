@@ -1,0 +1,52 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "/etc/prometheus/alerts.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+scrape_configs:
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "foreman"
+    static_configs:
+      - targets: ["192.168.111.20:9100"]
+        labels:
+          instance: "foreman.lab.local"
+          env: "infrastructure"
+
+  - job_name: "awx"
+    static_configs:
+      - targets: ["192.168.111.30:9100"]
+        labels:
+          instance: "awx.lab.local"
+          env: "infrastructure"
+
+  - job_name: "dev-web-01"
+    static_configs:
+      - targets: ["192.168.111.101:9100"]
+        labels:
+          instance: "dev-web-01"
+          env: "development"
+
+  - job_name: "stage-web-01"
+    static_configs:
+      - targets: ["192.168.111.102:9100"]
+        labels:
+          instance: "stage-web-01"
+          env: "staging"
+
+  - job_name: "prod-web-01"
+    static_configs:
+      - targets: ["192.168.111.103:9100"]
+        labels:
+          instance: "prod-web-01"
+          env: "production"
